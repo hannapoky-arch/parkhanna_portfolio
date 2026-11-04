@@ -77,7 +77,7 @@ export default function ProfilePage() {
       London and Seoul. Through {""}
       
       <a
-        href="almosttherelab.com"
+        href="https://almosttherelab.com"
         target="_blank"
         rel="noopener noreferrer"
         className="text-[#2f5eff] underline underline-offset-4"
