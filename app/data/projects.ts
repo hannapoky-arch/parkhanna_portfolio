@@ -217,7 +217,7 @@ Unlike AI systems, humans cannot entirely conceal either love or a sneeze. This 
   contributors: [
     "Designer — Hanna Park",
     "Video Director — Jin Roh",
-    "Model — Bettina Man /  George Rybi / Visha Mehta",
+    "Model — Bettina Man /  George Rybi / Vishal Mehta",
     "Creative Technologist — Chanwoo Lee",
     "Photographer — Sohee Goo",
     "Editorial Review — Ji Yun Kim"
