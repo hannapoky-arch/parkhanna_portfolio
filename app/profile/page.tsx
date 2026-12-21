@@ -232,16 +232,17 @@ export default function ProfilePage() {
     <div className="flex flex-wrap gap-3">
 
       {[
-        "Human-AI interaction",
-        "Preferable Futures",
-        "New Craftmanship",
-        "Sustainable Systems",
-        "Biodesign",
-        "Urban Futures",
+        "Design Futures",
+        "Embodied Experience",
+        "Wearable Devices",
+        "Tangible Interaction",
+        "Human–AI Interaction",
+        "Material Exploration",
+        "Digital Craft",
+        "Bio-inspired Design",
         "Speculative Design",
-        "Critical Design",
-        "Future Living",
-        "Human Design Research",
+        "Research through Design",
+        "Body Politics",
       ].map((item) => (
         <div
           key={item}
