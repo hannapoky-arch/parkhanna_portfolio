@@ -40,10 +40,9 @@ export default function Home() {
                       md:text-[18px]]"
           style={{ textShadow: "0 2px 12px rgba(0,0,0,.35)" }}
         >
-         Hanna Park is an industrial designer working at the intersection of products, interaction, and emerging technologies. 
-         Her work explores how design can transform complex systems into intuitive physical experiences through research, prototyping, and form development.
-        Drawing from backgrounds in product design and design futures, she develops objects and interactions that connect technological innovation 
-        with human behaviour, everyday rituals, and lived experience.
+          A possible future can change the present before it ever arrives.
+          Hanna Park is a designer and researcher exploring how emerging technologies might reshape our lives and relationships.
+          Her work brings research and future scenarios into physical experience, giving people space to question what they encounter and decide what they want to change or preserve.
 
         </div>
 
@@ -67,8 +66,8 @@ export default function Home() {
     />
   </div>
 
-  <a
-    href="#projects"
+  <Link
+    href="/projects"
     className="
       text-center
       fontsans
@@ -80,7 +79,7 @@ export default function Home() {
     "
   >
     PROJECTS
-  </a>
+  </Link>
 
   <a
     href="/profile"
