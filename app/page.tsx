@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import WordMorph from "./components/WordMorph";
-import FutureDiagram from "./components/FutureDiagram";
 import Link from "next/link";
 import { projects } from "@/app/data/projects";
 
@@ -9,15 +9,29 @@ const selectedProjectSlugs = [
 
   "cupidastic",
   "cupidastic-research",
+  "Heliosera",
   "plastiglomerate-to-plastic-futures",
 
 ];
 
 export default function Home() {
+  const [isProjectScrolling, setIsProjectScrolling] = useState(false);
+  const projectScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (projectScrollTimer.current) clearTimeout(projectScrollTimer.current);
+  }, []);
+
+  function handleProjectScroll() {
+    setIsProjectScrolling(true);
+    if (projectScrollTimer.current) clearTimeout(projectScrollTimer.current);
+    projectScrollTimer.current = setTimeout(() => setIsProjectScrolling(false), 700);
+  }
+
   return (
     <main className="overflow-x-hidden bg-[#f5f5f2] text-[#111]">
       {/* LANDING */}
-      <section className="relative h-screen w-screen overflow-hidden">
+      <section className="relative flex min-h-svh w-full flex-col overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/bg-green.jpg')" }}
@@ -26,18 +40,18 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/10" />
 
         <div
-          className="absolute
-                      left-6
-                      top-6
+          className="relative
+                      mx-6
+                      mt-6
                       max-w-[calc(100vw-48px)]
                       text-[19px]
                       leading-[1.08]
                       tracking-[-0.03em]
                       text-white
-                      md:left-8
-                      md:top-7
+                      md:mx-8
+                      md:mt-7
                       md:max-w-[1450px]
-                      md:text-[18px]]"
+                      md:text-[18px]"
           style={{ textShadow: "0 2px 12px rgba(0,0,0,.35)" }}
         >
           A possible future can change the present before it ever arrives.
@@ -71,7 +85,7 @@ export default function Home() {
     className="
       text-center
       fontsans
-      text-[16px]
+      text-[14px]
       tracking-[0.0em]
       text-white/80
       transition-opacity
@@ -85,7 +99,7 @@ export default function Home() {
     href="/profile"
     className="
       text-right
-      text-[16px]
+      text-[14px]
       tracking-[-0.03em]
       text-white/80
       transition-opacity
@@ -97,7 +111,65 @@ export default function Home() {
   
 </div>
 
-        <div className="absolute left-6 right-6 top-[58%] flex -translate-y-1/2 justify-between gap-3 md:left-1/2 md:right-auto md:top-[49%] md:-translate-x-1/2 md:gap-[11px] md:justify-center">
+
+      {/* SELECTED PROJECTS */}
+      <section id="projects" aria-labelledby="selected-work-heading" className="relative mx-6 my-auto pt-10 pb-24 text-white md:mx-8 md:pt-12 md:pb-28">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mb-5 flex items-center justify-between gap-6">
+            <h2 id="selected-work-heading" className="text-[13px] tracking-[0.12em] text-white/70">SELECTED WORKS</h2>
+            <Link href="/projects" className="text-[14px] underline underline-offset-4 transition-colors hover:text-white/60">View all projects →</Link>
+          </div>
+          <div
+            onScroll={handleProjectScroll}
+            className={`selected-projects-scroll flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6${isProjectScrolling ? " is-scrolling" : ""}`}
+          >
+            {selectedProjectSlugs.map((slug) => {
+              const project = projects.find((item) => item.slug === slug);
+              if (!project) return null;
+              return (
+                <article key={project.slug} className="w-[86%] shrink-0 snap-start md:w-[48%] lg:w-[35%]">
+                  <Link href={`/projects/${project.slug}`} aria-describedby={`summary-${project.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-black">
+                      <img
+                        src={project.slug === "plastiglomerate-to-plastic-futures"
+                          ? "/projects/plastiglomerate/plastiglomerate-10.jpg"
+                          : project.slug === "cupidastic"
+                            ? "/projects/cupidastic/cupidastic-pair3.jpg"
+                            : project.thumbnailImages?.[0] || project.images[0]}
+                        alt={project.title}
+                        loading="eager"
+                        className="block h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-40 group-focus-visible:opacity-40 motion-reduce:transition-none"
+                        style={{
+                          objectPosition: project.thumbnailPosition || "center",
+                          ...(project.slug === "plastiglomerate-to-plastic-futures"
+                            ? { transform: "translateX(6%) scale(1.8)", transformOrigin: "58% 62%" }
+                            : {}),
+                        }}
+                      />
+                      <div className="absolute inset-0 flex items-center overflow-y-auto px-8 py-5 md:px-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                        <p id={`summary-${project.slug}`} className="mx-auto my-auto w-full max-w-[48ch] text-[12px] leading-[1.5] text-white md:text-[14px]">
+                          {project.summary}
+                        </p>
+                      </div>
+                    </div>
+                    <h3 className="mt-4 text-[16px] leading-[1.2] tracking-[-0.03em]">{project.title}</h3>
+                    <p className="mt-1 text-[13px] leading-[1.4] text-white/75">{project.description}</p>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      </section>
+
+      {/* WORD MORPH / MANIFEST */}
+      <section
+        id="manifest"
+        className="min-h-screen bg-white px-6 py-16 md:px-10 md:py-36"
+      >
+        <div className="mx-auto mb-20 flex max-w-xl flex-wrap justify-center gap-3 md:mb-28 md:gap-5">
 
   {[
 
@@ -164,13 +236,6 @@ export default function Home() {
   ))}
 
 </div>
-      </section>
-
-      {/* WORD MORPH / MANIFEST */}
-      <section
-        id="manifest"
-        className="min-h-screen bg-white px-6 py-16 md:px-10 md:py-36"
-      >
        <div className="relative mx-auto mb-16 h-[150px] w-full overflow-hidden md:hidden">
   <div className="absolute left-1/2 top-1/2 origin-center -translate-x-1/2 -translate-y-1/2 scale-[0.32]">
     <WordMorph />
@@ -205,171 +270,6 @@ export default function Home() {
 
 </section>
 
-
-{/* PROJECTS */}
-<section
-  id="projects"
-  className="bg-white px-6 pt-40 pb-48 md:px-10"
->
-  <div className="mx-auto max-w-[1600px]">
-
-    <div className="mb-24 text-center">
-
-      <p className="mb-6 text-[13px] tracking-[0.12em] text-black/45">
-        SELECTED WORKS
-      </p>
-
-      <h2 className="mx-auto max-w-6xl text-[24px] leading-[1.15] tracking-[-0.04em] md:text-[30px]">
-        Projects that translate early signals into objects, systems, and speculative conditions.
-      </h2>
-
-    </div>
-
-    <div className="space-y-4">
-
-      {projects
-      .filter((project) => selectedProjectSlugs.includes(project.slug))
-      .map((project) => (
-        
-        <article
-          key={project.slug}
-          className="group flex justify-center">
-        
-
-          <Link
-
-  href={`/projects/${project.slug}`}
-
-  className="block w-full md:w-auto"
-
->
-<div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:gap-0">
-
-            <div
-              className="
-                w-full md:w-[520px]
-                rounded-full
-                border border-black/10
-                bg-[#f8f8f6]
-
-                px-8 py-4
-
-                flex items-center justify-center
-
-                text-[17px]
-                tracking-[-0.02em]
-
-                transition-all duration-300
-
-                group-hover:bg-black
-                group-hover:text-white
-              "
-            >
-              {project.title}
-            </div>
-
-            <div
-              className="
-                 hidden md:flex
-                  md:w-[340px]
-                  rounded-full
-                  border border-black/10
-                  bg-[#f8f8f6]
-
-                px-8 py-4
-
-                flex items-center justify-center
-
-                text-[14px]
-                text-black/60
-
-                transition-all duration-300
-
-                group-hover:bg-black
-                group-hover:text-white
-              "
-            >
-              {project.description}
-            </div>
-
-            <div
-              className="
-                hidden md:flex
-                md:w-[160px]
-                rounded-full
-                border border-black/10
-                bg-[#f8f8f6]
-
-                px-8 py-4
-
-                flex items-center justify-center
-
-                text-[14px]
-                text-black/60
-
-                transition-all duration-300
-
-                group-hover:bg-black
-                group-hover:text-white
-              "
-            >
-              {project.type}
-            </div>
-
-            <div
-              className="
-                hidden md:flex
-                md:w-[130px]
-                rounded-full
-                border border-black/10
-                bg-[#f8f8f6]
-
-                px-8 py-4
-
-                flex items-center justify-center
-
-                text-[14px]
-                text-black/60
-
-                transition-all duration-300
-
-                group-hover:bg-black
-                group-hover:text-white
-              "
-            >
-              {project.year}
-            </div>
-
-          </div>
-
-        </Link> 
-        
-        </article>
-
-      ))}
-
-    </div>
-
-{/* 버튼 추가 */}
-
-<div className="mt-16 flex justify-center">
-  <a
-    href="/projects"
-    className="
-      text-[16px]
-      text-black
-      underline
-      underline-offset-4
-      transition-colors
-      hover:text-blue-600
-    "
-  >
-    View all projects
-  </a>
-</div>
-
-  </div>
-</section>
 
 {/* ABOUT */}
 <section
