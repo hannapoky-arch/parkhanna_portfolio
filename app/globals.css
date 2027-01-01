@@ -336,35 +336,11 @@ body {
   }
 }
 
-/* A quiet scroll indicator for the landing project strip. */
+/* Keep the native strip scrollbar from overlapping project captions. */
+.selected-projects-scroll {
+  scrollbar-width: none;
+}
+
 .selected-projects-scroll::-webkit-scrollbar {
-  height: 3px;
-}
-
-.selected-projects-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.selected-projects-scroll::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 999px;
-}
-
-.selected-projects-scroll.is-scrolling::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 18%);
-}
-
-.selected-projects-scroll::-webkit-scrollbar-button {
   display: none;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .selected-projects-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-  }
-
-  .selected-projects-scroll.is-scrolling {
-    scrollbar-color: rgb(255 255 255 / 18%) transparent;
-  }
 }

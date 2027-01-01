@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type UIEvent } from "react";
 import WordMorph from "./components/WordMorph";
 import Link from "next/link";
 import { projects } from "@/app/data/projects";
@@ -16,13 +16,19 @@ const selectedProjectSlugs = [
 
 export default function Home() {
   const [isProjectScrolling, setIsProjectScrolling] = useState(false);
+  const [projectScrollIndicator, setProjectScrollIndicator] = useState({ width: 0, left: 0 });
   const projectScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
     if (projectScrollTimer.current) clearTimeout(projectScrollTimer.current);
   }, []);
 
-  function handleProjectScroll() {
+  function handleProjectScroll(event: UIEvent<HTMLDivElement>) {
+    const strip = event.currentTarget;
+    setProjectScrollIndicator({
+      width: (strip.clientWidth / strip.scrollWidth) * 100,
+      left: (strip.scrollLeft / strip.scrollWidth) * 100,
+    });
     setIsProjectScrolling(true);
     if (projectScrollTimer.current) clearTimeout(projectScrollTimer.current);
     projectScrollTimer.current = setTimeout(() => setIsProjectScrolling(false), 700);
@@ -121,7 +127,7 @@ export default function Home() {
           </div>
           <div
             onScroll={handleProjectScroll}
-            className={`selected-projects-scroll flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6${isProjectScrolling ? " is-scrolling" : ""}`}
+            className="selected-projects-scroll flex snap-x snap-mandatory gap-5 overflow-x-auto"
           >
             {selectedProjectSlugs.map((slug) => {
               const project = projects.find((item) => item.slug === slug);
@@ -158,6 +164,12 @@ export default function Home() {
                 </article>
               );
             })}
+          </div>
+          <div aria-hidden="true" className={`relative mt-5 h-[3px] transition-opacity duration-150 motion-reduce:transition-none ${isProjectScrolling ? "opacity-100" : "opacity-0"}`}>
+            <div
+              className="absolute inset-y-0 rounded-full bg-white/20"
+              style={{ width: `${projectScrollIndicator.width}%`, left: `${projectScrollIndicator.left}%` }}
+            />
           </div>
         </div>
       </section>
